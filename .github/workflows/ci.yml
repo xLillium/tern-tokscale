@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LUAU: "0.751"
+  LUAU_LSP: "1.63.0"
+  STYLUA: "2.7.0"
+  # Tern's plugin types, from the release this was built against.
+  TERN_COMMIT: 8055aad39be577abc82a0d5f1499d32e30988629
+
+jobs:
+  luau:
+    name: Format, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP/bin"
+          get() { curl -fsSL -o tool.zip "https://github.com/$1" && unzip -qo tool.zip && rm tool.zip; }
+          get "luau-lang/luau/releases/download/$LUAU/luau-ubuntu.zip"
+          get "JohnnyMorganz/luau-lsp/releases/download/$LUAU_LSP/luau-lsp-linux-x86_64.zip"
+          get "JohnnyMorganz/StyLua/releases/download/v$STYLUA/stylua-linux-x86_64.zip"
+          chmod +x luau luau-lsp stylua
+          curl -fsSLO "https://raw.githubusercontent.com/stencil-hq/tern/$TERN_COMMIT/app/tern-plugins/types/tern.d.luau"
+          echo "$PWD" >> "$GITHUB_PATH"
+      - run: stylua --check .
+      - run: luau-lsp analyze --platform=standard --definitions=@tern="$RUNNER_TEMP/bin/tern.d.luau" $(git ls-files '*.luau')
+      - run: luau tests/insight.luau
+
+  tern:
+    name: Every page in Tern
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Tern
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy mesa-vulkan-drivers libxkbcommon0 libwayland-client0 libfontconfig1
+          curl -fsSL https://stencil.so/tern.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Run the scenarios on demo data
+        run: PATH="$PWD/demo/bin:$PATH" tern plugin test . --out "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shots
+          path: ${{ runner.temp }}/shots
