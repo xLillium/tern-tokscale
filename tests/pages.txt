@@ -1,0 +1,49 @@
+# Every page on the demo data: `tern plugin test .` with demo/bin first on PATH.
+size 1280 900
+new-blocks ask
+tab new
+new-blocks shell
+wait 300
+type Tokscale
+wait 200
+key Enter
+
+# Now: the limit that ends first, today's race, and where today went.
+plugins expect "Updated "
+expect-node .k-race
+expect-node .k-window
+expect-node .k-cause
+wait 600
+shot now
+
+# Every limit, and back.
+key l
+expect-node .k-acct
+wait 400
+shot limits
+key Escape
+
+# Spend: a week, one of its days, and the ledger by model.
+key s
+key 2
+expect-node .k-cols
+key ArrowLeft
+expect-node .k-on
+key Tab
+expect-node .k-row
+wait 600
+shot spend
+
+# Habits.
+key h
+expect-node .k-week
+expect-node .k-year
+wait 600
+shot habits
+
+# The same block on a phone.
+size 390 844 3
+phone on
+expect-node .k-thumb
+wait 900
+shot phone
