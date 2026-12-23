@@ -11,9 +11,9 @@ A native [Tern](https://github.com/stencil-hq/tern) block for [tokscale](https:/
 [![Release](https://img.shields.io/github/v/release/xLillium/tern-tokscale?color=f0743a)](https://github.com/xLillium/tern-tokscale/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/xLillium/tern-tokscale?color=f0743a)](LICENSE)
 
-<a href="https://github.com/xLillium/tern-tokscale/blob/media/film.mp4"><img src="https://raw.githubusercontent.com/xLillium/tern-tokscale/media/preview.webp" alt="The block in motion: a limit counting down, a month of spending walked day by day, a year of days, four themes and a phone" width="880"></a>
+<a href="https://xlillium.github.io/tern-tokscale/"><img src="https://raw.githubusercontent.com/xLillium/tern-tokscale/media/preview.webp" alt="The block in motion: a limit counting down, a month of spending walked day by day, a year of days, four themes and a phone" width="880"></a>
 
-<sub><a href="https://github.com/xLillium/tern-tokscale/blob/media/film.mp4"><b>Watch the film</b></a> · 48 s, sound on · every frame rendered by Tern itself, from <a href="film">this folder</a></sub>
+<sub><a href="https://xlillium.github.io/tern-tokscale/"><b>Watch the film</b></a> · 48 s, sound on · every frame rendered by Tern itself, from <a href="film">this folder</a></sub>
 
 </div>
 
