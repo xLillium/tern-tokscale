@@ -1,0 +1,13 @@
+schema = 1
+id = "tokscale"
+name = "Tokscale"
+version = "1.0.0"
+description = "When your AI limits run out, and where the money went. From the tokscale CLI."
+icon = "gauge"
+host = "host.luau"
+window = "window.luau"
+styles = ["tokscale.css"]
+
+[[blocks]]
+id = "usage"
+title = "Tokscale"
