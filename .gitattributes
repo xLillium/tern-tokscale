@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+film/voices.lua linguist-vendored
+film/mix.lua linguist-vendored
+film/score.lua linguist-vendored

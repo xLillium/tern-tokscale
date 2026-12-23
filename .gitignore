@@ -1,0 +1,7 @@
+# Written by `tern plugin types`
+tern.d.luau
+
+# Renders
+*.mp4
+*.wav
+/shots/
